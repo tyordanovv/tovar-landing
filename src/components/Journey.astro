@@ -1,0 +1,338 @@
+---
+import { steps } from '../content/copy';
+const arrow = '<svg aria-hidden="true"><use href="#i-arrow"/></svg>';
+---
+<div class="journey" id="top">
+  <!-- Sticky 3D map. Decorative: every fact it shows is also in the text and panels. -->
+  <div class="stage" aria-hidden="true">
+    <canvas class="stage__canvas"></canvas>
+    <div class="stage__labels"></div>
+    <div class="stage__poster"></div>
+  </div>
+
+  <div class="journey__flow">
+  <section class="hero" data-map-state="hero" aria-labelledby="hero-title">
+    <div class="hero__copy wrap">
+      <div class="hero__text">
+        <h1 id="hero-title" class="hero__title">Your AI dispatcher for the freight exchange</h1>
+        <p class="hero__lead">
+          Tovar watches TIMOCOM for loads that fit your trucks, asks for missing prices from your own
+          inbox, follows up until it has an answer and ranks every offer by what you really earn per
+          kilometre.
+        </p>
+      </div>
+      <div class="hero__mapspace" aria-hidden="true"></div>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#pilot">Apply for the pilot</a>
+        <a class="btn btn--line" href="#how">See how it works</a>
+      </div>
+      <p class="hero__works">Works with TIMOCOM, Gmail and Microsoft 365.</p>
+    </div>
+
+    <aside class="offer" aria-label="Sample offer found by Tovar">
+      <div class="offer__top">
+        <span class="offer__tag">Best match for Truck 1</span>
+        <span class="offer__sample">Sample data</span>
+      </div>
+      <p class="offer__route route">Rotterdam <Fragment set:html={arrow} /> Sofia</p>
+      <dl class="offer__grid">
+        <div><dt>Price</dt><dd class="num" data-count="2980" data-prefix="€">€2,980</dd></div>
+        <div><dt>Per km</dt><dd class="num">€1.30</dd></div>
+        <div><dt>Margin</dt><dd class="num" data-count="433" data-prefix="€">€433</dd></div>
+      </dl>
+      <p class="offer__note">Price asked at 09:12 and received at 09:41. Tolls, fuel and 85 empty km included.</p>
+      <p class="verdict verdict--go"><svg aria-hidden="true"><use href="#i-check" /></svg>Worth driving</p>
+    </aside>
+  </section>
+
+  <section class="how" id="how" aria-labelledby="how-title">
+    <div class="how__intro wrap" data-map-state="intro">
+      <div class="how__introcard">
+        <h2 id="how-title" class="h2">How Tovar works the exchange for you</h2>
+        <p class="lead">
+          A dispatcher can lose the whole day on the exchange: filtering offers, phoning for prices,
+          chasing replies, adding up tolls and fuel. Tovar runs that loop for every truck and hands you
+          a short list.
+        </p>
+      </div>
+    </div>
+
+    <ol class="steps wrap">
+      <!-- 1 · trucks -->
+      <li class="step" data-map-state="s1">
+        <div class="step__card plate plate--deep">
+          <span class="step__num" aria-hidden="true">1</span>
+          <h3>{steps[0].title}</h3>
+          <p>{steps[0].body}</p>
+          <div class="ui">
+            <div class="ui__head"><span>Your trucks</span><span class="ui__meta">3 active</span></div>
+            <ul class="trucks">
+              <li><b>Truck 1</b><span>Tilburg, NL</span><span class="num">Free Thu 08:00</span><span class="dir" style="--a:135deg"><svg aria-hidden="true"><use href="#i-up" /></svg>South-east</span></li>
+              <li><b>Truck 2</b><span>Burgas, BG</span><span class="num">Free Fri 06:00</span><span class="dir" style="--a:-45deg"><svg aria-hidden="true"><use href="#i-up" /></svg>North-west</span></li>
+              <li><b>Truck 3</b><span>Poznań, PL</span><span class="num">Free Thu 14:00</span><span class="dir" style="--a:-135deg"><svg aria-hidden="true"><use href="#i-up" /></svg>South-west</span></li>
+            </ul>
+            <p class="ui__foot">Truck 1 continues to Munich after unloading. Reminder two days before each truck is free.</p>
+          </div>
+        </div>
+      </li>
+
+      <!-- 2 · matches -->
+      <li class="step" data-map-state="s2">
+        <div class="step__card plate plate--deep">
+          <span class="step__num" aria-hidden="true">2</span>
+          <h3>{steps[1].title}</h3>
+          <p>{steps[1].body}</p>
+          <div class="ui">
+            <div class="ui__head"><span>Matches for Truck 1</span><span class="ui__meta num">14 of 1,236 offers</span></div>
+            <div class="chips"><span>Within 100 km of Tilburg</span><span>Loading Thu–Fri</span><span>Heading south-east</span></div>
+            <table class="otable">
+              <thead><tr><th scope="col">Route</th><th scope="col">Weight</th><th scope="col">Price</th></tr></thead>
+              <tbody>
+                <tr><td><span class="route">Rotterdam <Fragment set:html={arrow} /> Sofia</span></td><td class="num">24 t</td><td><span class="tag">Asking</span></td></tr>
+                <tr><td><span class="route">Antwerp <Fragment set:html={arrow} /> Plovdiv</span></td><td class="num">18 t</td><td class="num">€2,450</td></tr>
+                <tr><td><span class="route">Venlo <Fragment set:html={arrow} /> Bucharest</span></td><td class="num">24 t</td><td><span class="tag">Asking</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </li>
+
+      <!-- 3 · enquiries -->
+      <li class="step" data-map-state="s3">
+        <div class="step__card plate plate--deep">
+          <span class="step__num" aria-hidden="true">3</span>
+          <h3>{steps[2].title}</h3>
+          <p>{steps[2].body}</p>
+          <div class="ui">
+            <div class="mail mail--out">
+              <p class="mail__meta"><b>You, via Tovar</b><time class="num">09:12</time></p>
+              <p>Hello, is your Rotterdam–Sofia load on Thursday still open? We can load at 08:00. What is your price?</p>
+            </div>
+            <div class="mail mail--in">
+              <p class="mail__meta"><b>Offer contact</b><time class="num">09:41</time></p>
+              <p>Yes, still open. 2,980 EUR, loading Thu 08:00–10:00.</p>
+            </div>
+            <div class="extract">
+              <span class="extract__label">Read by Tovar</span>
+              <span class="chip num">€2,980</span><span class="chip num">Thu 08:00–10:00</span><span class="chip num">24 t</span><span class="chip num">13.6 ldm</span>
+            </div>
+            <p class="ui__foot ui__foot--icon"><svg aria-hidden="true"><use href="#i-clock" /></svg><span>Venlo–Bucharest: no reply after 45 minutes, so a follow-up went out at 10:00.</span></p>
+          </div>
+        </div>
+      </li>
+
+      <!-- 4 · costing -->
+      <li class="step" data-map-state="s4">
+        <div class="step__card plate plate--deep">
+          <span class="step__num" aria-hidden="true">4</span>
+          <h3>{steps[3].title}</h3>
+          <p>{steps[3].body}</p>
+          <div class="ui">
+            <div class="ui__head"><span class="route">Rotterdam <Fragment set:html={arrow} /> Sofia</span><span class="ui__meta num">2,210 km + 85 empty</span></div>
+            <div class="stack" aria-hidden="true">
+              <span style="--w:37.7%" class="s-fuel"></span><span style="--w:20.8%" class="s-toll"></span><span style="--w:26.9%" class="s-run"></span><span style="--w:14.5%" class="s-margin"></span>
+            </div>
+            <ul class="costs">
+              <li><i class="s-fuel"></i><span>Fuel, 31 l/100 km</span><span class="num">€1,124</span></li>
+              <li><i class="s-toll"></i><span>Tolls, NL DE AT HU RS BG</span><span class="num">€620</span></li>
+              <li><i class="s-run"></i><span>Driver and running costs</span><span class="num">€803</span></li>
+              <li class="is-margin"><i class="s-margin"></i><span>Margin on €2,980</span><span class="num">€433</span></li>
+            </ul>
+            <ul class="checks">
+              <li><svg aria-hidden="true"><use href="#i-check" /></svg>No closures on the route</li>
+              <li class="is-warn"><svg aria-hidden="true"><use href="#i-warn" /></svg>Roadworks near Niš, +25 min</li>
+              <li><svg aria-hidden="true"><use href="#i-check" /></svg>Company behind the offer checked</li>
+            </ul>
+          </div>
+        </div>
+      </li>
+
+      <!-- 5 · decision -->
+      <li class="step" data-map-state="s5">
+        <div class="step__card plate plate--deep">
+          <span class="step__num" aria-hidden="true">5</span>
+          <h3>{steps[4].title}</h3>
+          <p>{steps[4].body}</p>
+          <div class="ui">
+            <div class="ui__head"><span>Short list for Truck 1</span><span class="ui__meta">By profit per km</span></div>
+            <ol class="short">
+              <li class="is-top">
+                <span class="route">Rotterdam <Fragment set:html={arrow} /> Sofia</span>
+                <span class="num">€1.30/km</span><span class="num pos">+€433</span>
+                <button class="accept" type="button" aria-pressed="false"><svg aria-hidden="true"><use href="#i-check" /></svg><span>Accept</span></button>
+              </li>
+              <li><span class="route">Venlo <Fragment set:html={arrow} /> Bucharest</span><span class="num">€1.15/km</span><span class="num pos">+€201</span><span></span></li>
+              <li><span class="route">Antwerp <Fragment set:html={arrow} /> Plovdiv</span><span class="num">€1.09/km</span><span class="num neg">−€31</span><span></span></li>
+            </ol>
+            <p class="ui__foot" aria-live="polite" data-accept-note>Accept the top offer to see what Tovar does next.</p>
+          </div>
+        </div>
+      </li>
+    </ol>
+    <p class="how__note wrap">Trucks, offers, prices and route figures in this walkthrough are sample data.</p>
+  </section>
+  </div>
+</div>
+
+<style>
+  /* The map and the text share one grid cell: the map sticks for the whole journey and never leaves it. */
+  .journey { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr); overflow: clip; background: var(--blue); color: var(--on-blue); }
+  .journey > .stage, .journey > .journey__flow { grid-area: 1 / 1; }
+  .journey__flow { position: relative; z-index: 1; }
+
+  /* ---------- stage (sticky map) ---------- */
+  .stage { position: sticky; top: 0; align-self: start; height: 100vh; height: 100svh; z-index: 0; overflow: hidden; pointer-events: none; }
+  .stage__canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.2s var(--ease-out); }
+  :global(.map-ready) .stage__canvas { opacity: 1; }
+  .stage__labels { position: absolute; inset: 0; }
+  .stage__poster { position: absolute; inset: 0; display: none; background: url('/map-poster.webp') right 8% center / auto 92% no-repeat; opacity: 0.9; }
+  :global(.no-js) .stage__poster { display: block; }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; z-index: 1; min-height: max(640px, min(100svh, 1000px)); display: grid; align-items: center; padding-block: calc(var(--header-h) + 32px) 56px; }
+  .hero::before {
+    content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    /* solid behind the text column, fading out just after it */
+    --col-end: calc(max(var(--gutter), (100% - var(--content)) / 2) + 600px);
+    background: linear-gradient(90deg, var(--blue) 0, color-mix(in srgb, var(--blue) 88%, transparent) var(--col-end), transparent calc(var(--col-end) + 180px));
+  }
+  .hero__copy { display: grid; grid-template-columns: minmax(0, 600px); align-content: center; gap: 28px; }
+  .hero__title { font-size: var(--fs-display); line-height: 0.96; letter-spacing: -0.018em; max-width: 12.5ch; }
+  .hero__lead { margin-top: 22px; font-size: var(--fs-lead); line-height: 1.5; color: var(--on-blue-2); max-width: 34em; }
+  .hero__mapspace { display: none; }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: 14px; }
+  .hero__works { font-size: var(--fs-small); color: var(--on-blue-2); }
+
+  .offer {
+    position: absolute; right: var(--gutter); bottom: clamp(40px, 7vh, 80px); z-index: 2; width: 300px;
+    background: var(--paper); color: var(--ink); border-radius: var(--radius-panel); padding: 16px 18px 18px;
+    box-shadow: 0 18px 40px -24px rgb(2 10 30 / 0.55);
+  }
+  :global(.js) .offer { visibility: hidden; }
+  :global(.failsafe) .offer { visibility: visible !important; opacity: 1 !important; }
+  .offer__top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 0.8125rem; }
+  .offer__tag { font-weight: 600; }
+  .offer__sample { color: var(--ink-2); }
+  .offer__route { margin-top: 6px; font-family: var(--font-display), 'Arial Narrow', Arial, sans-serif; font-weight: 700; font-size: 1.6rem; line-height: 1.1; }
+  .offer__route :global(svg) { color: var(--orange); }
+  .offer__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 14px 0 0; padding-block: 12px; border-block: 1px solid var(--line); }
+  .offer__grid dt { font-size: 0.8125rem; color: var(--ink-2); }
+  .offer__grid dd { margin: 0; font-family: var(--font-display), 'Arial Narrow', Arial, sans-serif; font-weight: 700; font-size: 1.45rem; line-height: 1.1; }
+  .offer__note { margin-top: 12px; font-size: 0.875rem; line-height: 1.45; color: var(--ink-2); }
+
+  .verdict { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 7px 12px 7px 10px; border-radius: 7px; font-family: var(--font-display), 'Arial Narrow', Arial, sans-serif; font-weight: 700; font-size: 1.05rem; line-height: 1; color: #fff; box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.9), 0 0 0 2px currentColor; }
+  .verdict svg { width: 18px; height: 18px; }
+  .verdict--go { background: var(--green-plate); color: #fff; box-shadow: inset 0 0 0 2px var(--green-plate), inset 0 0 0 3.5px #fff; }
+
+  /* ---------- how it works ---------- */
+  .how { position: relative; z-index: 1; padding-bottom: 12vh; }
+  .how__intro { position: relative; min-height: 86svh; display: grid; align-content: center; }
+  .how__intro::before { content: ''; position: absolute; inset: 0 auto 0 calc(-1 * var(--gutter)); width: 62vw; z-index: -1; pointer-events: none; background: linear-gradient(90deg, var(--blue) 30%, transparent); }
+  .how__introcard { max-width: 520px; padding: 28px 0; }
+  .how__introcard .lead { margin-top: 18px; color: var(--on-blue-2); }
+  .steps { list-style: none; }
+  .step { min-height: 100svh; display: grid; align-content: center; padding-block: 8vh; }
+  .step__card { position: relative; width: min(470px, 40vw); padding: 30px 30px 28px; }
+  .step__num {
+    display: inline-grid; place-items: center; width: 40px; height: 40px; margin-bottom: 16px;
+    border-radius: 8px; background: #fff; color: var(--blue-deep);
+    font-family: var(--font-display), 'Arial Narrow', Arial, sans-serif; font-weight: 700; font-size: 1.5rem; line-height: 1;
+  }
+  .step__num { transition: background-color 0.45s, color 0.45s, transform 0.45s var(--ease-out); }
+  .step.is-active .step__num { background: var(--orange); color: var(--on-orange); transform: rotate(-6deg); }
+  .step__card > h3 { font-size: clamp(1.6rem, 1.3rem + 1vw, 2.05rem); font-weight: 700; line-height: 1.05; }
+  .step__card > p { margin-top: 12px; color: var(--on-blue-2); }
+  .how__note { font-size: var(--fs-small); color: var(--on-blue-2); }
+
+  /* ---------- product UI panels ---------- */
+  .ui { margin-top: 22px; background: var(--paper); color: var(--ink); border-radius: var(--radius-panel); padding: 14px 16px 16px; font-size: 0.9375rem; line-height: 1.45; }
+  .ui__head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); font-weight: 600; }
+  .ui__meta { font-weight: 500; color: var(--ink-2); font-size: 0.8125rem; text-align: right; }
+  .ui__foot { margin-top: 12px; font-size: 0.875rem; color: var(--ink-2); }
+  .ui__foot--icon { display: flex; gap: 8px; align-items: flex-start; }
+  .ui__foot--icon svg { width: 18px; height: 18px; flex: none; margin-top: 1px; color: var(--orange); }
+  .ui :global(.route svg) { color: var(--orange); }
+
+  .trucks { list-style: none; }
+  .trucks li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .trucks b { grid-row: span 2; align-self: center; font-family: var(--font-display), 'Arial Narrow', Arial, sans-serif; font-size: 1.1rem; }
+  .trucks .num { color: var(--ink-2); font-size: 0.875rem; }
+  .dir { grid-column: 3; grid-row: 1 / span 2; align-self: center; display: inline-flex; align-items: center; gap: 6px; font-size: 0.8125rem; font-weight: 600; white-space: nowrap; }
+  .dir svg { width: 20px; height: 20px; padding: 2px; border-radius: 50%; background: var(--orange); color: var(--on-orange); transform: rotate(var(--a)); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .chips span, .chip { display: inline-block; padding: 4px 9px; border-radius: 999px; background: var(--paper-2); box-shadow: inset 0 0 0 1px var(--line); font-size: 0.8125rem; font-weight: 500; white-space: nowrap; }
+  .otable { width: 100%; margin-top: 10px; border-collapse: collapse; font-size: 0.875rem; }
+  .otable th { text-align: left; font-weight: 500; color: var(--ink-2); font-size: 0.8125rem; padding: 6px 0; }
+  .otable td { padding: 8px 0; border-top: 1px solid var(--line); }
+  .otable th:not(:first-child), .otable td:not(:first-child) { text-align: right; padding-left: 10px; }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 6px; background: color-mix(in srgb, var(--orange) 18%, var(--paper)); color: var(--ink); font-size: 0.8125rem; font-weight: 600; }
+
+  .mail { padding: 10px 12px; border-radius: 10px; font-size: 0.875rem; }
+  .mail + .mail { margin-top: 8px; }
+  .mail--out { background: var(--paper-2); margin-right: 18px; }
+  .mail--in { box-shadow: inset 0 0 0 1px var(--line); margin-left: 18px; }
+  .mail__meta { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 2px; font-size: 0.8125rem; color: var(--ink-2); }
+  .mail__meta b { color: var(--ink); font-weight: 600; }
+  .extract { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; }
+  .extract__label { font-size: 0.8125rem; font-weight: 600; margin-right: 2px; }
+  .extract .chip { background: color-mix(in srgb, var(--orange) 16%, var(--paper)); box-shadow: none; }
+
+  .stack { display: flex; height: 14px; margin-top: 14px; border-radius: 4px; overflow: hidden; gap: 2px; }
+  .stack span { width: var(--w); }
+  .s-fuel { background: var(--blue); }
+  .s-toll { background: color-mix(in srgb, var(--blue) 55%, var(--paper)); }
+  .s-run { background: color-mix(in srgb, var(--ink-2) 45%, var(--paper)); }
+  .s-margin { background: var(--orange); }
+  .costs { list-style: none; margin-top: 10px; }
+  .costs li { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 5px 0; font-size: 0.875rem; }
+  .costs i { width: 12px; height: 12px; border-radius: 3px; }
+  .costs .is-margin { font-weight: 600; border-top: 1px solid var(--line); margin-top: 4px; padding-top: 8px; }
+  .checks { list-style: none; margin-top: 10px; display: grid; gap: 4px; font-size: 0.8125rem; }
+  .checks li { display: flex; align-items: center; gap: 7px; }
+  .checks svg { width: 16px; height: 16px; flex: none; color: var(--green); }
+  .checks .is-warn svg { color: var(--orange); }
+
+  .short { list-style: none; counter-reset: s; }
+  .short li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 4px 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 0.875rem; }
+  .short li > span:last-child:empty { display: none; }
+  .short .route { font-weight: 600; }
+  .short .pos { color: var(--green); font-weight: 600; }
+  .short .neg { color: var(--red); font-weight: 600; }
+  .short .is-top { position: relative; }
+  .accept {
+    grid-column: 1 / -1; justify-self: start; display: inline-flex; align-items: center; gap: 6px;
+    min-height: 40px; padding: 0 14px; border: 0; border-radius: 8px; cursor: pointer;
+    background: var(--orange); color: var(--on-orange); font-weight: 600; box-shadow: 0 2px 0 var(--orange-edge);
+    transition: background-color 0.3s, transform 0.15s;
+  }
+  .accept svg { width: 16px; height: 16px; display: none; }
+  .accept:active { transform: translateY(2px); box-shadow: none; }
+  .accept[aria-pressed='true'] { background: var(--green-plate); color: #fff; box-shadow: none; cursor: default; }
+  .accept[aria-pressed='true'] svg { display: block; }
+
+  /* ---------- narrow layouts ---------- */
+  @media (max-width: 1100px) {
+    .offer { display: none; }
+  }
+  @media (max-width: 860px) {
+    .hero::before, .how__intro::before { display: none; }
+    .hero { align-items: start; min-height: 100svh; padding-top: calc(var(--header-h) + 20px); }
+    .hero__copy { gap: 18px; }
+    .hero__text { position: relative; }
+    .hero__copy { position: relative; }
+    .hero__text::before { content: ''; position: absolute; inset: -60px calc(-1 * var(--gutter)) -64px; z-index: -1; background: linear-gradient(to bottom, var(--blue) 82%, transparent); }
+    .hero__actions { position: relative; }
+    .hero__actions::before { content: ''; position: absolute; inset: -48px calc(-1 * var(--gutter)) -80px; z-index: -1; background: linear-gradient(to top, var(--blue) 62%, transparent); }
+    .hero__mapspace { display: block; height: 34svh; min-height: 220px; }
+    .hero__title { max-width: 12ch; }
+    .how__intro { min-height: 100svh; align-content: end; padding-bottom: 10svh; }
+    .how__introcard { background: var(--blue); padding: 16px 0 8px; box-shadow: 0 -40px 40px -8px var(--blue); }
+    .step { align-content: end; min-height: 108svh; padding-block: 40svh 8vh; }
+    .step__card { width: 100%; max-width: 520px; padding: 24px 20px 22px; }
+  }
+  @media (max-width: 380px) {
+    .trucks li { grid-template-columns: auto minmax(0, 1fr); }
+    .dir { grid-column: 2; grid-row: auto; }
+  }
+</style>

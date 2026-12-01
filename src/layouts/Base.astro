@@ -1,0 +1,38 @@
+---
+import { Font, fontData } from 'astro:assets';
+import '../styles/global.css';
+import Seo from '../components/Seo.astro';
+import Sprite from '../components/Sprite.astro';
+import { site } from '../config/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+  graph?: Record<string, unknown>[];
+}
+const { title = site.title, description = site.description, noindex = false, graph = [] } = Astro.props;
+// Preload only the two files the first screen needs: the Latin subset of the headline and body faces.
+// (fontData lists variants in the order configured in astro.config.mjs, Latin before Latin Extended.)
+const firstFile = (cssVar: string, weight: string) =>
+  fontData[cssVar as keyof typeof fontData]?.find((f) => String(f.weight) === weight)?.src[0]?.url;
+const preloads = [firstFile('--font-display', '700'), firstFile('--font-text', '400')].filter(Boolean) as string[];
+---
+<!doctype html>
+<html lang={site.lang} class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>(function(d){d.classList.replace('no-js','js');setTimeout(function(){d.classList.add('failsafe')},3500)})(document.documentElement);</script>
+    {preloads.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
+    <Font cssVariable="--font-display" />
+    <Font cssVariable="--font-text" />
+    <Seo title={title} description={description} noindex={noindex} graph={graph} />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Sprite />
+    <slot />
+  </body>
+</html>

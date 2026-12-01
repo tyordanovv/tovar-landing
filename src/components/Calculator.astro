@@ -1,0 +1,230 @@
+---
+import { PRESETS, compute, fmt, advice, VERDICT_TEXT } from '../scripts/calc-model';
+
+const start = PRESETS['rtm-sof'];
+const r = compute(start);
+const total = Math.max(start.price, r.cost) || 1;
+const pc = (v: number) => `${((v / total) * 100).toFixed(2)}%`;
+
+const fields = [
+  { id: 'loaded', label: 'Loaded distance', unit: 'km', step: 10, max: 6000 },
+  { id: 'empty', label: 'Empty to pickup', unit: 'km', step: 5, max: 2000 },
+  { id: 'cons', label: 'Fuel consumption', unit: 'l/100 km', step: 0.5, max: 60 },
+  { id: 'diesel', label: 'Diesel price', unit: '€/l', step: 0.01, max: 5 },
+  { id: 'tolls', label: 'Tolls, whole trip', unit: '€', step: 10, max: 5000 },
+  { id: 'running', label: 'Driver and running costs', unit: '€/km', step: 0.01, max: 5 },
+  { id: 'target', label: 'Target margin', unit: '%', step: 1, max: 60 },
+] as const;
+---
+<section class="calc band" id="calculator" aria-labelledby="calc-title">
+  <div class="wrap">
+    <header class="calc__head">
+      <h2 id="calc-title" class="h2">Is this load worth driving?</h2>
+      <p class="lead muted">Enter an offer and your costs. The margin, the price per kilometre and the price you need for your target update as you type. It is the same sum Tovar runs on every offer.</p>
+    </header>
+
+    <div class="calc__body" data-calc>
+      <form class="calc__form" novalidate aria-label="Trip cost calculator">
+        <fieldset class="presets">
+          <legend>Start from a sample lane</legend>
+          <div class="presets__row">
+            {Object.entries(PRESETS).map(([id, p], i) => (
+              <button type="button" class="preset" data-preset={id} aria-pressed={i === 0 ? 'true' : 'false'}>{p.label.replace(' to ', ' – ')}</button>
+            ))}
+          </div>
+        </fieldset>
+
+        <div class="field field--price">
+          <label for="c-price">Offer price</label>
+          <div class="input input--big"><span class="unit unit--pre">€</span><input id="c-price" name="price" type="number" inputmode="decimal" min="0" max="20000" step="10" value={start.price} /></div>
+          <input id="c-price-range" class="range" type="range" min="500" max="6000" step="10" value={start.price} aria-label="Offer price in euros" style={`--p:${((start.price - 500) / 5500) * 100}%`} />
+        </div>
+
+        <div class="fields">
+          {fields.map((f) => (
+            <div class="field">
+              <label for={`c-${f.id}`}>{f.label}</label>
+              <div class="input">
+                <input id={`c-${f.id}`} name={f.id} type="number" inputmode="decimal" min="0" max={f.max} step={f.step} value={start[f.id]} />
+                <span class="unit">{f.unit}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div class="calc__actions">
+          <button type="button" class="linkbtn" data-reset>Reset to sample</button>
+          <span class="calc__saved muted" data-saved hidden>Your figures are kept on this device.</span>
+        </div>
+      </form>
+
+      <div class="result plate" data-verdict={r.verdict}>
+        <div class="result__top">
+          <div>
+            <p class="result__label">Margin on this load</p>
+            <p class="result__big num" data-out="margin">{fmt.eur(r.margin)}</p>
+            <p class="result__pct"><span class="num" data-out="pct">{fmt.pct(r.pct)}</span> of the offer price</p>
+          </div>
+          <p class="sign" data-out="verdict">{VERDICT_TEXT[r.verdict]}</p>
+        </div>
+
+        <div class="rig" aria-hidden="true">
+          <div class="rig__bed">
+            <div class="rig__trailer" data-rig="trailer" style={`width:${pc(start.price)}`}>
+              <span class="rig__wheels"><i></i><i></i><i></i></span>
+            </div>
+            <div class="rig__load" data-rig="load" style={`width:${pc(r.cost)}`}>
+              <span class="blk blk--fuel" data-rig="fuel" style={`flex-basis:${((r.fuel / r.cost) * 100).toFixed(2)}%`}></span>
+              <span class="blk blk--toll" data-rig="tolls" style={`flex-basis:${((r.tolls / r.cost) * 100).toFixed(2)}%`}></span>
+              <span class="blk blk--run" data-rig="running" style={`flex-basis:${((r.running / r.cost) * 100).toFixed(2)}%`}></span>
+            </div>
+            <div class="rig__margin" data-rig="margin" style={`width:${pc(Math.max(0, r.margin))};right:${pc(r.cost)}`}></div>
+            <div class="rig__loss" data-rig="loss" style={`width:${pc(Math.max(0, -r.margin))};right:${pc(start.price)}`}></div>
+          </div>
+          <svg class="rig__cab" viewBox="0 0 92 78">
+            <path class="cab-body" d="M6 10.5C6 7.5 8.5 5 11.5 5H50c3.6 0 6.8 2.1 8.2 5.4l11.6 26.6h11.7c3.6 0 6.5 2.9 6.5 6.5V62H6z" />
+            <path class="cab-glass" d="M40 12h9.5c2 0 3.8 1.2 4.6 3l8.2 19H40z" />
+            <rect class="cab-stripe" x="6" y="46" width="82" height="5" />
+            <circle class="cab-wheel" cx="24" cy="64" r="10" /><circle class="cab-wheel" cx="68" cy="64" r="10" />
+          </svg>
+        </div>
+
+        <ul class="legend">
+          <li><i class="blk--fuel"></i><span>Fuel</span><b class="num" data-out="fuel">{fmt.eur(r.fuel)}</b></li>
+          <li><i class="blk--toll"></i><span>Tolls</span><b class="num" data-out="tolls">{fmt.eur(r.tolls)}</b></li>
+          <li><i class="blk--run"></i><span>Running</span><b class="num" data-out="running">{fmt.eur(r.running)}</b></li>
+          <li><i class="blk--margin"></i><span>Margin</span><b class="num" data-out="margin2">{fmt.eur(r.margin)}</b></li>
+        </ul>
+
+        <dl class="figs">
+          <div><dt>Per km driven</dt><dd class="num" data-out="perKm">{fmt.eur2(r.perKm)}</dd></div>
+          <div><dt>Per loaded km</dt><dd class="num" data-out="perLoaded">{fmt.eur2(r.perLoaded)}</dd></div>
+          <div><dt>Cost per km</dt><dd class="num" data-out="costKm">{fmt.eur2(r.costKm)}</dd></div>
+          <div><dt>Price for your target</dt><dd class="num" data-out="minPrice">{fmt.eur(r.minPrice)}</dd></div>
+        </dl>
+        <p class="result__advice" data-out="advice" aria-live="polite">{advice(r, start)}</p>
+      </div>
+    </div>
+    <p class="calc__note muted">Sample lanes use typical figures for a 40 t semi-trailer. Replace them with your own.</p>
+  </div>
+
+  <!-- Slim summary that stays in view on phones while the inputs are used -->
+  <div class="calc__peek" aria-hidden="true">
+    <span>Margin</span><b class="num" data-out="peekMargin">{fmt.eur(r.margin)}</b><span class="num" data-out="peekPct">{fmt.pct(r.pct)}</span><span class="peek-sign" data-out="peekVerdict">{VERDICT_TEXT[r.verdict]}</span>
+  </div>
+</section>
+
+<style>
+  .calc { position: relative; background: var(--paper); }
+  .calc__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 56px; align-items: end; }
+  .calc__body { margin-top: clamp(32px, 4vw, 56px); display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+
+  .presets { border: 0; margin: 0 0 26px; padding: 0; }
+  .presets legend { padding: 0; margin-bottom: 10px; font-weight: 600; }
+  .presets__row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .preset {
+    min-height: 44px; padding: 0 14px; border-radius: 999px; border: 0; cursor: pointer;
+    background: var(--paper); box-shadow: inset 0 0 0 1.5px var(--line); font-weight: 500; font-size: 0.95rem; white-space: nowrap;
+    transition: background-color 0.2s, box-shadow 0.2s, color 0.2s;
+  }
+  .preset:hover { box-shadow: inset 0 0 0 1.5px var(--ink-2); }
+  .preset[aria-pressed='true'] { background: var(--ink); color: var(--paper); box-shadow: none; }
+
+  .field label { display: block; margin-bottom: 6px; font-weight: 500; font-size: 0.95rem; }
+  .input { display: flex; align-items: center; min-height: 48px; border-radius: 8px; background: var(--paper); box-shadow: inset 0 0 0 1.5px var(--line); transition: box-shadow 0.2s; }
+  .input:focus-within { box-shadow: inset 0 0 0 2px var(--blue); }
+  .input input { flex: 1; width: 100%; min-width: 0; height: 48px; padding: 0 12px; border: 0; background: transparent; font-size: 1rem; font-variant-numeric: tabular-nums; outline: none; -moz-appearance: textfield; appearance: textfield; }
+  .input input::-webkit-outer-spin-button, .input input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .unit { padding-right: 12px; color: var(--ink-2); font-size: 0.9rem; white-space: nowrap; }
+  .unit--pre { padding: 0 0 0 14px; }
+  .input--big { min-height: 64px; }
+  .input--big input { height: 64px; font-family: var(--font-display), 'Arial Narrow', Arial, sans-serif; font-weight: 700; font-size: 2rem; padding-left: 6px; }
+  .input--big .unit--pre { font-family: var(--font-display), 'Arial Narrow', Arial, sans-serif; font-weight: 700; font-size: 2rem; color: var(--ink); }
+
+  .range { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: 6px 0 0; background: transparent; cursor: pointer; }
+  .range::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--orange) var(--p, 50%), var(--line) var(--p, 50%)); }
+  .range::-moz-range-track { height: 6px; border-radius: 3px; background: var(--line); }
+  .range::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--orange); }
+  .range::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -10px; border-radius: 50%; background: var(--paper); box-shadow: 0 0 0 3px var(--ink), 0 2px 6px rgb(0 0 0 / 0.25); transition: transform 0.15s; }
+  .range::-moz-range-thumb { width: 22px; height: 22px; border: 3px solid var(--ink); border-radius: 50%; background: var(--paper); }
+  .range:active::-webkit-slider-thumb { transform: scale(1.12); }
+  .range:focus-visible { outline: none; }
+  .range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--ink), 0 0 0 7px color-mix(in srgb, var(--orange) 55%, transparent); }
+
+  .fields { margin-top: 16px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .fields .field:last-child { grid-column: 1 / -1; }
+  .calc__actions { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; font-size: 0.9rem; }
+  .linkbtn { min-height: 44px; padding: 0 2px; border: 0; background: none; cursor: pointer; font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
+
+  /* ---- result: a sign with the truck on it ---- */
+  .result { position: sticky; top: calc(var(--header-h) + 20px); padding: clamp(24px, 3vw, 36px); }
+  .result__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+  .result__label { font-weight: 500; color: var(--on-blue-2); }
+  .result__big { font-family: var(--font-display), 'Arial Narrow', Arial, sans-serif; font-weight: 700; font-size: clamp(3.4rem, 2.4rem + 3.4vw, 5.6rem); line-height: 0.95; letter-spacing: -0.02em; }
+  .result__pct { margin-top: 6px; color: var(--on-blue-2); }
+  .sign {
+    display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; border-radius: 9px;
+    font-family: var(--font-display), 'Arial Narrow', Arial, sans-serif; font-weight: 700; font-size: 1.35rem; line-height: 1; white-space: nowrap;
+    transition: background-color 0.3s, color 0.3s, box-shadow 0.3s;
+  }
+  .result[data-verdict='go'] .sign { background: var(--green-plate); color: #fff; box-shadow: inset 0 0 0 3px var(--green-plate), inset 0 0 0 5px #fff; }
+  .result[data-verdict='haggle'] .sign { background: var(--orange); color: var(--on-orange); box-shadow: inset 0 0 0 3px var(--orange), inset 0 0 0 5px var(--on-orange); }
+  .result[data-verdict='skip'] .sign { background: #fff; color: var(--red-plate); box-shadow: inset 0 0 0 4px var(--red-plate); }
+  .sign.is-bump { animation: bump 0.45s var(--ease-out); }
+  @keyframes bump { 40% { transform: scale(1.07) rotate(-1.5deg); } }
+
+  .rig { position: relative; margin-top: 28px; display: grid; grid-template-columns: minmax(0, 1fr) 78px; align-items: end; gap: 0; }
+  .rig__bed { position: relative; height: 84px; margin-bottom: 15px; }
+  .rig__trailer { position: absolute; right: 0; top: 0; bottom: 0; border: 3px solid #fff; border-radius: 6px; transition: width 0.55s var(--ease-out); }
+  .rig__wheels { position: absolute; left: 7%; bottom: -17px; display: flex; gap: 3px; }
+  .rig__wheels i { width: 20px; height: 20px; border-radius: 50%; background: var(--blue-deep); box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 7px var(--blue-deep), inset 0 0 0 10px #fff; }
+  .rig__load { position: absolute; right: 6px; top: 6px; bottom: 6px; display: flex; flex-direction: row-reverse; gap: 3px; transition: width 0.55s var(--ease-out); }
+  .blk { flex: 0 0 auto; border-radius: 3px; transition: flex-basis 0.55s var(--ease-out); }
+  .blk--fuel { background: #fff; }
+  .blk--toll { background: #9fc0ee; }
+  .blk--run { background: #5f8fd3; }
+  .blk--margin { background: var(--orange); }
+  .rig__margin { position: absolute; top: 6px; bottom: 6px; border-radius: 3px; background: var(--orange); transition: width 0.55s var(--ease-out), right 0.55s var(--ease-out); margin-right: 9px; }
+  .rig__loss { position: absolute; top: 2px; bottom: 2px; border-radius: 4px; background: repeating-linear-gradient(135deg, #ff5a4d 0 6px, transparent 6px 11px); box-shadow: inset 0 0 0 2px #ff5a4d; transition: width 0.55s var(--ease-out), right 0.55s var(--ease-out); }
+  .rig__cab { width: 78px; height: auto; overflow: visible; }
+  .cab-body { fill: #fff; }
+  .cab-glass { fill: var(--blue-deep); }
+  .cab-stripe { fill: var(--orange); }
+  .cab-wheel { fill: var(--blue-deep); stroke: #fff; stroke-width: 3; }
+
+  .legend { list-style: none; margin-top: 22px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 14px; font-size: 0.9rem; }
+  .legend li { display: grid; grid-template-columns: 12px minmax(0, 1fr); gap: 2px 8px; align-items: center; }
+  .legend i { width: 12px; height: 12px; border-radius: 3px; }
+  .legend span { color: var(--on-blue-2); }
+  .legend b { grid-column: 2; font-family: var(--font-display), 'Arial Narrow', Arial, sans-serif; font-size: 1.25rem; }
+
+  .figs { margin: 22px 0 0; padding-top: 18px; border-top: 1px solid var(--on-blue-line); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .figs dt { font-size: 0.85rem; color: var(--on-blue-2); line-height: 1.3; }
+  .figs dd { margin: 4px 0 0; font-family: var(--font-display), 'Arial Narrow', Arial, sans-serif; font-weight: 700; font-size: 1.45rem; }
+  .result__advice { margin-top: 18px; padding: 12px 14px; border-radius: 8px; background: rgb(255 255 255 / 0.1); font-weight: 500; }
+  .calc__note { margin-top: 20px; font-size: var(--fs-small); }
+
+  .calc__peek { display: none; }
+
+  @media (max-width: 1000px) {
+    .calc__head { grid-template-columns: minmax(0, 1fr); }
+    .calc__body { grid-template-columns: minmax(0, 1fr); }
+    .result { position: relative; top: 0; order: -1; }
+    .legend, .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 1000px) {
+    .calc__peek {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; align-items: center; gap: 10px;
+      padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom, 0px)); background: var(--night); color: #fff; font-size: 0.95rem;
+      transform: translateY(110%); transition: transform 0.35s var(--ease-out);
+    }
+    .calc__peek b { font-family: var(--font-display), 'Arial Narrow', Arial, sans-serif; font-size: 1.4rem; }
+    .calc__peek .peek-sign { margin-left: auto; padding: 4px 10px; border-radius: 6px; background: #fff; color: var(--night); font-weight: 600; }
+    .calc.is-peeking .calc__peek { transform: none; }
+  }
+  @media (max-width: 520px) {
+    .fields { grid-template-columns: minmax(0, 1fr); }
+    .rig { grid-template-columns: minmax(0, 1fr) 60px; }
+    .rig__cab { width: 60px; }
+    .rig__bed { height: 64px; }
+  }
+</style>

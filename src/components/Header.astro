@@ -1,0 +1,95 @@
+---
+import Logo from './Logo.astro';
+
+interface Props { home?: boolean; tone?: 'blue' | 'paper' }
+const { home = true, tone = 'blue' } = Astro.props;
+const prefix = home ? '' : '/';
+const links = [
+  { href: '#how', label: 'How it works' },
+  { href: '#features', label: 'Features' },
+  { href: '#calculator', label: 'Calculator' },
+  { href: '#faq', label: 'FAQ' },
+];
+---
+<header class="hdr" data-tone={tone}>
+  <div class="hdr__inner">
+    <a class="hdr__brand" href={home ? '#top' : '/'} aria-label="Tovar, back to top"><Logo /></a>
+    <nav class="hdr__nav" aria-label="Main">
+      <ul>
+        {links.map((l) => <li><a href={prefix + l.href} data-spy={l.href.slice(1)}>{l.label}</a></li>)}
+      </ul>
+      <span class="hdr__marker" aria-hidden="true"></span>
+    </nav>
+    <a class="btn btn--primary hdr__cta" href={prefix + '#pilot'}>Apply for the pilot</a>
+    <button class="hdr__menu" type="button" aria-expanded="false" aria-controls="menu">
+      <span class="visually-hidden">Menu</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M4 8h16" /><path class="l2" d="M4 16h16" /></svg>
+    </button>
+  </div>
+  <div class="menu" id="menu" hidden>
+    <nav aria-label="Mobile">
+      <ul>
+        {links.map((l) => <li><a href={prefix + l.href}>{l.label}</a></li>)}
+        <li><a class="btn btn--primary" href={prefix + '#pilot'}>Apply for the pilot</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .hdr {
+    position: fixed; inset: 0 0 auto 0; z-index: 50;
+    height: var(--header-h);
+    color: var(--on-blue);
+    transition: background-color 0.35s, color 0.35s, box-shadow 0.35s, transform 0.4s var(--ease-out);
+  }
+  .hdr::before { content: ''; position: absolute; inset: 0 0 -28px 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 0.35s; background: linear-gradient(to bottom, color-mix(in srgb, var(--blue) 94%, transparent) 55%, transparent); }
+  .hdr[data-tone='blue']:not(.is-scrolled)::before { opacity: 1; }
+  .hdr[data-tone='blue'].is-scrolled { background: color-mix(in srgb, var(--blue) 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 1px 0 var(--on-blue-line); }
+  .hdr[data-tone='paper'] { background: color-mix(in srgb, var(--paper) 90%, transparent); color: var(--ink); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 1px 0 var(--line); }
+  .hdr[data-tone='night'] { background: color-mix(in srgb, var(--night) 90%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 1px 0 var(--on-blue-line); }
+  .hdr[data-tone='orange'] { background: color-mix(in srgb, var(--orange) 94%, transparent); color: var(--on-orange); box-shadow: 0 1px 0 rgb(0 0 0 / 0.12); }
+  .hdr[data-tone='orange'] .hdr__cta { visibility: hidden; }
+  .hdr.is-hidden { transform: translateY(-100%); }
+
+  .hdr__inner { height: 100%; width: min(var(--content), 100% - 2 * var(--gutter)); margin-inline: auto; display: flex; align-items: center; gap: 28px; }
+  .hdr__brand { text-decoration: none; display: inline-flex; padding: 6px 0; margin-right: auto; }
+  .hdr__nav { position: relative; }
+  .hdr__nav ul { list-style: none; display: flex; gap: 6px; }
+  .hdr__nav a {
+    display: block; padding: 10px 12px; text-decoration: none;
+    font-family: var(--font-display), 'Arial Narrow', Arial, sans-serif; font-weight: 600; font-size: 1.08rem; letter-spacing: 0.01em;
+    opacity: 0.86; transition: opacity 0.2s;
+  }
+  .hdr__nav a:hover, .hdr__nav a[aria-current='true'] { opacity: 1; }
+  .hdr__marker {
+    position: absolute; left: 0; bottom: 2px; height: 3px; width: 0; border-radius: 2px;
+    background: var(--orange); transform-origin: left; pointer-events: none; opacity: 0;
+  }
+  .hdr[data-tone='orange'] .hdr__marker { background: var(--on-orange); }
+  .hdr__cta { min-height: 42px; padding: 0 16px; font-size: 1.05rem; }
+  .hdr__menu { display: none; width: 44px; height: 44px; border: 0; background: transparent; border-radius: 8px; cursor: pointer; }
+  .hdr__menu svg { width: 26px; height: 26px; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; fill: none; }
+  .hdr__menu path { transition: transform 0.3s var(--ease-out); transform-origin: 12px 12px; }
+  .hdr__menu[aria-expanded='true'] .l1 { transform: translateY(4px) rotate(45deg); }
+  .hdr__menu[aria-expanded='true'] .l2 { transform: translateY(-4px) rotate(-45deg); }
+
+  .menu {
+    position: fixed; inset: var(--header-h) 0 0 0; z-index: 49;
+    background: var(--blue); color: var(--on-blue);
+    padding: 24px var(--gutter) 40px; overflow-y: auto;
+  }
+  .menu ul { list-style: none; display: grid; gap: 4px; }
+  .menu a:not(.btn) {
+    display: block; padding: 14px 4px; text-decoration: none; border-bottom: 1px solid var(--on-blue-line);
+    font-family: var(--font-display), 'Arial Narrow', Arial, sans-serif; font-weight: 700; font-size: 2rem; line-height: 1.1;
+  }
+  .menu .btn { margin-top: 24px; width: 100%; }
+
+  @media (max-width: 980px) {
+    .hdr__nav { display: none; }
+    .hdr__menu { display: inline-grid; place-items: center; }
+    .hdr__inner { gap: 12px; }
+  }
+  @media (max-width: 420px) { .hdr__cta { display: none; } }
+</style>

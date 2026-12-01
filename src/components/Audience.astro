@@ -1,0 +1,74 @@
+---
+const tabs = [
+  {
+    id: 'carriers',
+    label: 'For carriers',
+    title: 'Keep every truck loaded and every kilometre paid',
+    points: [
+      ['Fewer empty kilometres', 'Return and onward legs are searched for each truck, before it unloads.'],
+      ['Hours back for dispatchers', 'No more phoning round for prices or chasing replies that never come.'],
+      ['Know the margin before you say yes', 'Tolls, fuel and empty kilometres are in the number, not worked out afterwards.'],
+    ],
+  },
+  {
+    id: 'forwarders',
+    label: 'For freight forwarders',
+    title: 'Handle more lanes without more desk hours',
+    points: [
+      ['More lanes per person', 'Enquiries and follow-ups run on their own, across every lane you work.'],
+      ['Every quote in one shape', 'Replies are read and turned into offers you can compare side by side.'],
+      ['Price with confidence', 'Lane statistics show what a kilometre usually pays before you commit.'],
+    ],
+  },
+];
+---
+<section class="aud band" aria-labelledby="aud-title">
+  <div class="wrap">
+    <div class="aud__head">
+      <h2 id="aud-title" class="h2">Made for carriers and freight forwarders</h2>
+      <div class="tabs" role="tablist" aria-label="Who Tovar is for">
+        {tabs.map((t, i) => (
+          <button class="tab" role="tab" type="button" id={`tab-${t.id}`} aria-controls={`panel-${t.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{t.label}</button>
+        ))}
+        <span class="tabs__ink" aria-hidden="true"></span>
+      </div>
+    </div>
+    {tabs.map((t, i) => (
+      <div class="panel" role="tabpanel" id={`panel-${t.id}`} aria-labelledby={`tab-${t.id}`} hidden={i !== 0} tabindex="0">
+        <h3 class="panel__title">{t.title}</h3>
+        <ul class="panel__points">
+          {t.points.map(([h, p]) => (
+            <li><h4>{h}</h4><p>{p}</p></li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .aud { background: var(--paper); padding-bottom: clamp(36px, 5vw, 72px); }
+  .aud__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px 48px; }
+  .aud__head .h2 { max-width: 21ch; }
+  .tabs { position: relative; display: inline-flex; padding: 5px; border-radius: 12px; background: var(--paper-2); box-shadow: inset 0 0 0 1px var(--line); }
+  .tab { position: relative; z-index: 1; min-height: 46px; padding: 0 18px; border: 0; border-radius: 8px; background: none; cursor: pointer; font-family: var(--font-display), 'Arial Narrow', Arial, sans-serif; font-weight: 600; font-size: 1.1rem; color: var(--ink-2); white-space: nowrap; transition: color 0.25s; }
+  .tab[aria-selected='true'] { color: #fff; }
+  .tabs__ink { position: absolute; z-index: 0; top: 5px; bottom: 5px; left: 5px; width: 0; border-radius: 8px; background: var(--blue); transition: transform 0.45s var(--ease-out), width 0.45s var(--ease-out); }
+  :global(.no-js) .tab[aria-selected='true'] { background: var(--blue); }
+
+  .panel { margin-top: clamp(28px, 4vw, 48px); padding-top: 28px; border-top: 2px solid var(--ink); outline: none; display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.5fr); gap: 24px clamp(32px, 5vw, 80px); align-items: start; }
+  .panel__title { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.5rem); font-weight: 700; line-height: 1.05; }
+  .panel__points { list-style: none; display: grid; }
+  .panel__points li { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 6px 32px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .panel__points li:first-child { padding-top: 4px; }
+  .panel__points h4 { font-size: 1.3rem; font-weight: 600; line-height: 1.2; }
+  .panel__points p { color: var(--ink-2); }
+  @media (max-width: 900px) {
+    .panel { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 760px) {
+    .panel__points li { grid-template-columns: minmax(0, 1fr); }
+    .tabs { width: 100%; }
+    .tab { flex: 1; padding: 0 10px; font-size: 1rem; }
+  }
+</style>

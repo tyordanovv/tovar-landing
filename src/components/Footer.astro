@@ -1,0 +1,68 @@
+---
+import Logo from './Logo.astro';
+import { site } from '../config/site';
+interface Props { home?: boolean }
+const { home = true } = Astro.props;
+const prefix = home ? '' : '/';
+const year = new Date().getFullYear();
+---
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__top">
+      <div class="ftr__brand">
+        <a href={home ? '#top' : '/'} aria-label="Tovar, back to top"><Logo /></a>
+        <p>{site.tagline}. Finds, prices and chases freight on TIMOCOM for carriers and forwarders across Europe.</p>
+      </div>
+      <nav class="ftr__nav" aria-label="Footer">
+        <div>
+          <p class="ftr__h">Product</p>
+          <ul>
+            <li><a href={prefix + '#how'}>How it works</a></li>
+            <li><a href={prefix + '#features'}>Features</a></li>
+            <li><a href={prefix + '#calculator'}>Profit per km calculator</a></li>
+            <li><a href={prefix + '#faq'}>FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="ftr__h">Contact</p>
+          <ul>
+            <li><a href={prefix + '#pilot'}>Apply for the pilot</a></li>
+            <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+            {site.social.linkedin && <li><a href={site.social.linkedin} rel="me noopener">LinkedIn</a></li>}
+          </ul>
+        </div>
+        {(site.legal.imprint || site.legal.privacy) && (
+          <div>
+            <p class="ftr__h">Legal</p>
+            <ul>
+              {site.legal.imprint && <li><a href={site.legal.imprint}>Imprint</a></li>}
+              {site.legal.privacy && <li><a href={site.legal.privacy}>Privacy</a></li>}
+            </ul>
+          </div>
+        )}
+      </nav>
+    </div>
+    <div class="ftr__bottom">
+      <p>© {year} {site.name}</p>
+      <p>TIMOCOM is a trademark of TIMOCOM GmbH. {site.name} is an independent product and is not affiliated with, endorsed or sponsored by TIMOCOM. Gmail and Google Workspace are trademarks of Google LLC. Microsoft 365 and Outlook are trademarks of Microsoft Corporation.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .ftr { background: var(--night); color: var(--on-blue); padding-block: clamp(56px, 7vw, 96px) 36px; }
+  .ftr__top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 40px; }
+  .ftr__brand a { text-decoration: none; display: inline-flex; }
+  .ftr__brand p { margin-top: 16px; max-width: 34ch; color: var(--on-blue-2); }
+  .ftr__nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 28px; }
+  .ftr__h { font-family: var(--font-display), 'Arial Narrow', Arial, sans-serif; font-size: 1.05rem; font-weight: 600; color: var(--on-blue-2); }
+  .ftr__nav ul { list-style: none; margin-top: 12px; display: grid; gap: 2px; }
+  .ftr__nav a { display: inline-block; padding: 6px 0; text-decoration: none; overflow-wrap: anywhere; }
+  .ftr__nav a:hover { text-decoration: underline; }
+  .ftr__bottom { margin-top: clamp(40px, 6vw, 72px); padding-top: 22px; border-top: 1px solid var(--on-blue-line); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px 40px; font-size: 0.8125rem; color: var(--on-blue-2); }
+  .ftr__bottom p:last-child { max-width: 90ch; justify-self: end; text-align: right; }
+  @media (max-width: 760px) {
+    .ftr__top, .ftr__bottom { grid-template-columns: minmax(0, 1fr); }
+    .ftr__bottom p:last-child { justify-self: start; text-align: left; }
+  }
+</style>

@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../config/site';
+---
+<Base title={`Page not found | ${site.name}`} description="This page does not exist. Head back to the Tovar homepage." noindex>
+  <Header home={false} tone="paper" />
+  <main id="main" class="nf">
+    <div class="nf__sign plate">
+      <svg class="nf__closed" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="29" fill="#fff" stroke="#c8281f" stroke-width="7" />
+      </svg>
+      <h1>Road closed</h1>
+      <p>This page does not exist or has moved.</p>
+      <a class="btn btn--primary" href="/">Take the detour to the homepage</a>
+    </div>
+  </main>
+  <Footer home={false} />
+</Base>
+
+<style>
+  .nf { min-height: 80svh; display: grid; place-items: center; padding: calc(var(--header-h) + 48px) var(--gutter) 72px; background: var(--paper); }
+  .nf__sign { width: min(560px, 100%); padding: 48px 40px 44px; text-align: center; }
+  .nf__closed { width: 96px; height: 96px; margin: 0 auto 24px; }
+  .nf h1 { font-size: clamp(2.6rem, 2rem + 3vw, 4rem); }
+  .nf p { margin: 12px 0 28px; color: var(--on-blue-2); }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { initHeader } from '../scripts/header';
+  gsap.registerPlugin(ScrollTrigger);
+  initHeader(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+</script>

@@ -1,0 +1,175 @@
+/*
+  VOICE   Occasion: a confident landing page that talks like a dispatcher (lanes, €/km, empty km).
+  IDEA    European motorway signage: blue direction signs with a white inner rule, service-area
+          pictograms, and the dispatcher's route map of Europe.
+  PICTURE A 3D dot-matrix map of Europe (three.js) with live lanes, trucks and offers, pinned
+          behind the hero and the five-step story.
+  COLOUR  Motorway blue as the dominant field, white paper, hi-vis orange for the load that
+          matters, E-road green and signal red only for verdicts. Night versions for dark mode.
+  TYPE    Barlow Semi Condensed (signage-style display) + Barlow (text), one family, two widths.
+  LAYOUT  Full-bleed map with the title in the Atlantic's quiet corner; steps scroll in the left
+          column while the map keeps the right; phones stack title, map, actions.
+*/
+
+:root {
+  color-scheme: light dark;
+
+  --blue: light-dark(#0b4ea2, #0a3d84);
+  --blue-deep: light-dark(#083d82, #082f68);
+  --blue-ink: light-dark(#0b4ea2, #7fb0ff);
+  --night: light-dark(#071c40, #040f25);
+  --paper: light-dark(#ffffff, #0a1429);
+  --paper-2: light-dark(#f3f6fb, #101d37);
+  --ink: light-dark(#0a1830, #e9eef8);
+  --ink-2: light-dark(#40506a, #aab8ce);
+  --line: light-dark(#d3dcea, #26385b);
+  --on-blue: #ffffff;
+  --on-blue-2: #c6d6ef;
+  --on-blue-line: rgb(255 255 255 / 0.22);
+  --orange: #ff6b1a;
+  --orange-edge: #b9470a;
+  --on-orange: #0a1830;
+  --green: light-dark(#007a52, #3ccb93);
+  --green-plate: #00794f;
+  --red: light-dark(#c8281f, #ff7a6e);
+  --red-plate: #c8281f;
+
+  --gutter: max(5vw, 16px);
+  --content: 1240px;
+  --header-h: 64px;
+
+  --fs-display: clamp(2.75rem, 1.6rem + 4.6vw, 5.75rem);
+  --fs-h2: clamp(2rem, 1.45rem + 2.2vw, 3.5rem);
+  --fs-h3: clamp(1.3rem, 1.2rem + 0.4vw, 1.55rem);
+  --fs-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.3rem);
+  --fs-body: 1.0625rem;
+  --fs-small: 0.875rem;
+
+  --radius-plate: 14px;
+  --radius-panel: 10px;
+  --radius-btn: 8px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 16px);
+  hanging-punctuation: first;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-text), Arial, sans-serif;
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+[hidden] { display: none !important; }
+img, svg, canvas { display: block; max-width: 100%; }
+img { height: auto; }
+button, input, select, textarea { font: inherit; color: inherit; }
+a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+h1, h2, h3, h4 {
+  margin: 0;
+  font-family: var(--font-display), 'Arial Narrow', Arial, sans-serif;
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+h3 { font-weight: 600; font-size: var(--fs-h3); line-height: 1.15; letter-spacing: 0; }
+p { margin: 0; text-wrap: pretty; }
+ul, ol { margin: 0; padding: 0; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+::selection { background: var(--orange); color: var(--on-orange); }
+
+.wrap { width: min(var(--content), 100% - 2 * var(--gutter)); margin-inline: auto; }
+.band { padding-block: clamp(72px, 9vw, 136px); }
+.h2 { font-size: var(--fs-h2); }
+.lead { font-size: var(--fs-lead); line-height: 1.5; }
+.muted { color: var(--ink-2); }
+.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip {
+  position: fixed; left: 16px; top: -100px; z-index: 100; padding: 12px 18px;
+  background: var(--orange); color: var(--on-orange); font-weight: 600; border-radius: var(--radius-btn);
+}
+.skip:focus { top: 12px; }
+
+/* Sign plate: the signature device. Blue field, white inner rule, rounded corners. */
+.plate {
+  background: var(--blue);
+  color: var(--on-blue);
+  border-radius: var(--radius-plate);
+  box-shadow: inset 0 0 0 5px var(--blue), inset 0 0 0 7px rgb(255 255 255 / 0.92);
+}
+.plate--deep { background: var(--blue-deep); box-shadow: inset 0 0 0 5px var(--blue-deep), inset 0 0 0 7px rgb(255 255 255 / 0.9); }
+
+/* Buttons: a physical plate with a hard bottom edge that presses down. */
+.btn {
+  --edge: rgb(0 0 0 / 0.25);
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 52px; padding: 0 24px;
+  border: 0; border-radius: var(--radius-btn);
+  font-family: var(--font-display), 'Arial Narrow', Arial, sans-serif;
+  font-weight: 600; font-size: 1.15rem; letter-spacing: 0.01em; line-height: 1;
+  text-decoration: none; cursor: pointer; white-space: nowrap;
+  box-shadow: 0 3px 0 var(--edge);
+  transition: transform 0.16s var(--ease-out), box-shadow 0.16s var(--ease-out), background-color 0.2s;
+}
+.btn:hover { transform: translateY(-1px); box-shadow: 0 4px 0 var(--edge); }
+.btn:active { transform: translateY(3px); box-shadow: 0 0 0 var(--edge); }
+.btn--primary { background: var(--orange); color: var(--on-orange); --edge: var(--orange-edge); }
+.btn--line { background: transparent; color: inherit; box-shadow: inset 0 0 0 2px currentColor; }
+.btn--line:hover { background: rgb(255 255 255 / 0.1); box-shadow: inset 0 0 0 2px currentColor; transform: none; }
+.btn--line:active { transform: translateY(1px); box-shadow: inset 0 0 0 2px currentColor; }
+.btn svg { width: 18px; height: 18px; flex: none; }
+
+/* Route arrow used between place names */
+.route { display: inline-flex; align-items: center; gap: 0.4em; white-space: nowrap; }
+.route svg { width: 0.95em; height: 0.95em; flex: none; }
+
+@supports (interpolate-size: allow-keywords) { :root { interpolate-size: allow-keywords; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Smooth scrolling (Lenis) */
+html.lenis, html.lenis body { height: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent] { overscroll-behavior: contain; }
+@media (prefers-reduced-motion: no-preference) { html:not(.lenis) { scroll-behavior: smooth; } }
+
+/* Labels drawn over the 3D map (created by the map script) */
+.mlabel { position: absolute; left: 0; top: 0; pointer-events: none; opacity: 0; transition: opacity 0.5s var(--ease-out); will-change: transform; }
+.mlabel.is-on { opacity: 1; }
+.mlabel > span {
+  position: absolute; white-space: nowrap;
+  font-family: var(--font-display), 'Arial Narrow', Arial, sans-serif; font-weight: 600; font-size: 14px; line-height: 1; letter-spacing: 0.01em;
+  color: #fff;
+}
+.mlabel--city > span { font-size: 15px; text-shadow: 0 0 2px var(--blue), 0 0 8px var(--blue), 0 0 14px var(--blue); }
+.mlabel--r > span { left: 12px; top: 0; transform: translateY(-50%); }
+.mlabel--l > span { right: 12px; top: 0; transform: translateY(-50%); }
+.mlabel--t > span { left: 0; bottom: 12px; transform: translateX(-50%); }
+.mlabel--b > span { left: 0; top: 14px; transform: translateX(-50%); }
+.mlabel--chip > span, .mlabel--truck > span { padding: 6px 8px; border-radius: 6px; font-size: 13px; color: #0a1830; background: #fff; box-shadow: 0 2px 0 rgb(0 0 0 / 0.2); }
+.mlabel--chip-fuel > span { background: #dbe8fb; }
+.mlabel--chip-warn > span { background: var(--orange); }
+.mlabel--truck > span { background: var(--orange); }
+.mlabel--hide { display: none; }
+@media (max-width: 600px) {
+  .mlabel > span { font-size: 13px; }
+  .mlabel--chip:not(.mlabel--chip-fuel):not(.mlabel--chip-warn) > span { padding: 4px 6px; }
+}

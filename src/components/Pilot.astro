@@ -1,0 +1,140 @@
+---
+import { site } from '../config/site';
+const endpoint = site.formEndpoint;
+---
+<section class="pilot band" id="pilot" aria-labelledby="pilot-title">
+  <div class="wrap pilot__grid">
+    <div class="pilot__copy">
+      <h2 id="pilot-title" class="pilot__title">Put Tovar on your lanes</h2>
+      <p class="lead">We are onboarding a small group of carriers and freight forwarders into the pilot. Tell us about your fleet and the lanes you run.</p>
+      <ol class="next">
+        <li><h3>Apply</h3><p>Two minutes: your company, fleet size and main lanes.</p></li>
+        <li><h3>Onboarding call</h3><p>We connect TIMOCOM and your mailbox and set up your trucks and rules with you.</p></li>
+        <li><h3>First short lists</h3><p>Tovar starts working your lanes. Your dispatchers decide what to accept.</p></li>
+      </ol>
+    </div>
+
+    <div class="formbox">
+      <form class="pform" data-pilot-form data-endpoint={endpoint} action={endpoint || undefined} method="post" novalidate>
+        <div class="pform__row">
+          <div class="f">
+            <label for="p-name">Your name</label>
+            <input id="p-name" name="name" type="text" autocomplete="name" required aria-describedby="p-name-err" />
+            <p class="err" id="p-name-err" hidden>Enter your name.</p>
+          </div>
+          <div class="f">
+            <label for="p-email">Work email</label>
+            <input id="p-email" name="email" type="email" autocomplete="email" required aria-describedby="p-email-err" />
+            <p class="err" id="p-email-err" hidden>Enter an email address like name@company.eu.</p>
+          </div>
+        </div>
+        <div class="pform__row">
+          <div class="f">
+            <label for="p-company">Company</label>
+            <input id="p-company" name="company" type="text" autocomplete="organization" required aria-describedby="p-company-err" />
+            <p class="err" id="p-company-err" hidden>Enter your company name.</p>
+          </div>
+          <div class="f">
+            <label for="p-fleet">Fleet size</label>
+            <select id="p-fleet" name="fleet" required aria-describedby="p-fleet-err">
+              <option value="">Choose…</option>
+              <option>1–5 trucks</option>
+              <option>6–20 trucks</option>
+              <option>21–50 trucks</option>
+              <option>More than 50 trucks</option>
+              <option>No own trucks (forwarder)</option>
+            </select>
+            <p class="err" id="p-fleet-err" hidden>Choose your fleet size.</p>
+          </div>
+        </div>
+        <fieldset class="f roles" id="p-role" aria-describedby="p-role-err">
+          <legend>You are a</legend>
+          <div class="roles__row">
+            <label class="pill"><input type="radio" name="role" value="Carrier" required /><span>Carrier</span></label>
+            <label class="pill"><input type="radio" name="role" value="Freight forwarder" /><span>Freight forwarder</span></label>
+            <label class="pill"><input type="radio" name="role" value="Both" /><span>Both</span></label>
+          </div>
+          <p class="err" id="p-role-err" hidden>Choose one.</p>
+        </fieldset>
+        <div class="f">
+          <label for="p-lanes">Main lanes <span class="opt">(optional)</span></label>
+          <input id="p-lanes" name="lanes" type="text" placeholder="For example NL–BG, DE–IT" autocomplete="off" />
+        </div>
+        <label class="consent">
+          <input type="checkbox" id="p-consent" name="consent" required aria-describedby="p-consent-err" />
+          <span>Tovar may contact me about the pilot{site.legal.privacy ? <> (see the <a href={site.legal.privacy}>privacy policy</a>)</> : ''}.</span>
+        </label>
+        <p class="err" id="p-consent-err" hidden>Tick the box so we can reply to you.</p>
+        <button class="btn btn--primary pform__submit" type="submit"><span>Apply for the pilot</span></button>
+        <p class="pform__alt">Prefer email? Write to <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+      </form>
+
+      <div class="done" data-done hidden tabindex="-1">
+        <h3 data-done-title>Your application</h3>
+        <p data-done-text></p>
+        <div class="done__mail" data-done-mail hidden>
+          <p class="done__addr">To: <b>{site.email}</b></p>
+          <pre data-done-body></pre>
+          <div class="done__actions">
+            <a class="btn btn--primary" data-done-link href={`mailto:${site.email}`}>Open in your email app</a>
+            <button class="btn btn--line" type="button" data-copy><svg aria-hidden="true"><use href="#i-copy" /></svg><span>Copy text</span></button>
+          </div>
+        </div>
+        <button class="linkbtn" type="button" data-again>Edit the application</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pilot { background: var(--orange); color: var(--on-orange); }
+  .pilot__grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(32px, 6vw, 88px); align-items: start; }
+  .pilot__title { font-size: clamp(2.6rem, 1.7rem + 3.6vw, 5rem); line-height: 0.95; max-width: 9ch; }
+  .pilot__copy .lead { margin-top: 20px; max-width: 30em; }
+  .next { list-style: none; counter-reset: n; margin-top: 36px; display: grid; gap: 18px; }
+  .next li { counter-increment: n; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 2px 14px; }
+  .next li::before { content: counter(n); grid-row: span 2; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 8px; background: var(--on-orange); color: var(--orange); font-family: var(--font-display), 'Arial Narrow', Arial, sans-serif; font-weight: 700; font-size: 1.3rem; }
+  .next h3 { font-size: 1.3rem; }
+  .next p { font-size: 1rem; }
+
+  .formbox { background: var(--paper); color: var(--ink); border-radius: var(--radius-plate); padding: clamp(22px, 3vw, 36px); box-shadow: 0 4px 0 var(--orange-edge); }
+  .pform { display: grid; gap: 18px; }
+  .pform__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .f label, .f legend { display: block; margin-bottom: 6px; font-weight: 500; font-size: 0.95rem; }
+  .opt { color: var(--ink-2); font-weight: 400; }
+  .f input[type='text'], .f input[type='email'], .f select {
+    width: 100%; height: 50px; padding: 0 14px; border: 0; border-radius: 8px; background: var(--paper);
+    box-shadow: inset 0 0 0 1.5px var(--line); font-size: 1rem; transition: box-shadow 0.2s;
+  }
+  .f select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 20px) 22px, calc(100% - 15px) 22px; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 36px; }
+  .f input:focus, .f select:focus { outline: none; box-shadow: inset 0 0 0 2px var(--blue); }
+  .f input[aria-invalid='true'], .f select[aria-invalid='true'] { box-shadow: inset 0 0 0 2px var(--red); }
+  .err { margin-top: 6px; color: var(--red); font-size: 0.875rem; font-weight: 500; }
+  .roles { border: 0; padding: 0; margin: 0; }
+  .roles__row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill { position: relative; }
+  .pill input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .pill span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px var(--line); font-weight: 500; transition: background-color 0.2s, color 0.2s, box-shadow 0.2s; }
+  .pill input:checked + span { background: var(--ink); color: var(--paper); box-shadow: none; }
+  .pill input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .consent { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: start; font-size: 0.95rem; cursor: pointer; }
+  .consent input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--blue); }
+  .pform__submit { width: 100%; min-height: 56px; font-size: 1.25rem; }
+  .pform__submit[aria-busy='true'] { opacity: 0.7; pointer-events: none; }
+  .pform__alt { font-size: 0.9rem; color: var(--ink-2); text-align: center; }
+
+  .done { outline: none; }
+  .done h3 { font-size: 1.8rem; }
+  .done > p { margin-top: 10px; color: var(--ink-2); }
+  .done__addr { margin-top: 18px; }
+  .done pre { margin: 10px 0 0; padding: 14px; border-radius: 8px; background: var(--paper-2); white-space: pre-wrap; font: 0.9rem/1.5 var(--font-text), Arial, sans-serif; max-height: 220px; overflow: auto; }
+  .done__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+  .done .linkbtn { margin-top: 14px; min-height: 44px; border: 0; background: none; padding: 0; font-weight: 600; text-decoration: underline; cursor: pointer; }
+
+  @media (max-width: 900px) {
+    .pilot__grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .pform__row { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

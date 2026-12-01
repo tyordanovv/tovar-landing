@@ -1,0 +1,50 @@
+<section class="trust band" aria-labelledby="trust-title">
+  <div class="wrap">
+    <h2 id="trust-title" class="h2 trust__title">Built to play by the exchange’s rules</h2>
+    <div class="trust__grid">
+      <article class="rule">
+        <!-- "No stopping" sign: offer data does not stop here -->
+        <svg class="rule__sign" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="29" fill="#0b4ea2" stroke="#c8281f" stroke-width="7" />
+          <path d="M13 13l38 38M51 13 13 51" stroke="#c8281f" stroke-width="6.5" />
+        </svg>
+        <h3>No offer database</h3>
+        <p>Tovar does not keep copies of exchange offers. It stores only the offers you accept, together with their conversation.</p>
+      </article>
+      <article class="rule">
+        <svg class="rule__sign" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="3" y="3" width="58" height="58" rx="9" fill="#0b4ea2" />
+          <rect x="6.5" y="6.5" width="51" height="51" rx="6.5" fill="none" stroke="#fff" stroke-width="2.5" />
+          <circle cx="24" cy="32" r="8.5" fill="none" stroke="#fff" stroke-width="4.5" />
+          <path d="M32.5 32H48M42 32v6.5M47 32v4.5" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" />
+        </svg>
+        <h3>Your accounts, your name</h3>
+        <p>You connect your own TIMOCOM access and mailbox. Every message goes out from your address and sits in your sent folder.</p>
+      </article>
+      <article class="rule">
+        <!-- "Give way" sign: Tovar gives way to your decision -->
+        <svg class="rule__sign" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M5 9h54L32 57z" fill="#fff" stroke="#c8281f" stroke-width="6" stroke-linejoin="round" />
+        </svg>
+        <h3>You make the call</h3>
+        <p>Tovar ranks and recommends. Accepting a load stays your dispatcher’s decision, with the whole conversation in view.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .trust { background: var(--night); color: var(--on-blue); }
+  .trust__title { max-width: 16ch; }
+  .trust__grid { margin-top: clamp(36px, 5vw, 64px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--on-blue-line); }
+  .rule { padding: 32px clamp(16px, 2.5vw, 36px) 8px 0; }
+  .rule + .rule { padding-left: clamp(16px, 2.5vw, 36px); border-left: 1px solid var(--on-blue-line); }
+  .rule__sign { width: 56px; height: 56px; margin-bottom: 22px; transition: transform 0.5s var(--ease-out); }
+  .rule:hover .rule__sign { transform: rotate(-6deg); }
+  .rule h3 { font-size: 1.6rem; }
+  .rule p { margin-top: 10px; color: var(--on-blue-2); }
+  @media (max-width: 820px) {
+    .trust__grid { grid-template-columns: minmax(0, 1fr); border-top: 0; }
+    .rule, .rule + .rule { padding: 28px 0; border-left: 0; border-top: 1px solid var(--on-blue-line); }
+  }
+</style>

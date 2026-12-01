@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Journey from '../components/Journey.astro';
+import EmptyRuns from '../components/EmptyRuns.astro';
+import ServiceBoard from '../components/ServiceBoard.astro';
+import Calculator from '../components/Calculator.astro';
+import Trust from '../components/Trust.astro';
+import Audience from '../components/Audience.astro';
+import Faq from '../components/Faq.astro';
+import Pilot from '../components/Pilot.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../config/site';
+import { faq, featureList } from '../content/copy';
+
+const origin = new URL('/', Astro.site).href;
+const ref = (frag: string) => `${origin}#${frag}`;
+const abs = (path: string) => new URL(path, origin).href;
+
+// One schema.org graph for the page: who publishes it, what the product is, and the FAQ shown on the page.
+const graph: Record<string, unknown>[] = [
+  {
+    '@type': 'Organization',
+    '@id': ref('organization'),
+    name: site.name,
+    url: origin,
+    email: site.email,
+    logo: { '@type': 'ImageObject', url: abs('/icon-512.png'), width: 512, height: 512 },
+    ...(site.social.linkedin ? { sameAs: [site.social.linkedin] } : {}),
+  },
+  {
+    '@type': 'WebSite',
+    '@id': ref('website'),
+    url: origin,
+    name: site.name,
+    description: site.description,
+    inLanguage: site.lang,
+    publisher: { '@id': ref('organization') },
+  },
+  {
+    '@type': 'WebPage',
+    '@id': ref('webpage'),
+    url: origin,
+    name: site.title,
+    description: site.description,
+    inLanguage: site.lang,
+    isPartOf: { '@id': ref('website') },
+    about: { '@id': ref('software') },
+    primaryImageOfPage: { '@type': 'ImageObject', url: abs('/og.png'), width: 1200, height: 630 },
+  },
+  {
+    '@type': 'SoftwareApplication',
+    '@id': ref('software'),
+    name: site.name,
+    url: origin,
+    description:
+      'AI dispatcher for road freight carriers and freight forwarders. Finds matching offers on the TIMOCOM freight exchange, requests missing prices by email, follows up, costs each trip and ranks offers by profit per kilometre.',
+    applicationCategory: 'BusinessApplication',
+    applicationSubCategory: 'Freight dispatch software',
+    operatingSystem: 'Web browser',
+    featureList,
+    audience: { '@type': 'BusinessAudience', audienceType: 'Road freight carriers and freight forwarders in Europe' },
+    publisher: { '@id': ref('organization') },
+    image: abs('/og.png'),
+  },
+  {
+    '@type': 'FAQPage',
+    '@id': ref('faq'),
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
+---
+<Base graph={graph}>
+  <Header />
+  <main id="main">
+    <Journey />
+    <EmptyRuns />
+    <ServiceBoard />
+    <Calculator />
+    <Trust />
+    <Audience />
+    <Faq />
+    <Pilot />
+  </main>
+  <Footer />
+</Base>
+
+<script>
+  import '../scripts/app';
+</script>

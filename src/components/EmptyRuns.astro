@@ -1,0 +1,55 @@
+---
+// Eurostat, "Road freight transport by journey characteristics" (data year 2023):
+// 21.8% of the distance travelled by road freight vehicles in the EU was driven empty.
+const SHARE = 21.8;
+const empty = Math.round(SHARE); // trucks drawn outlined, out of 100
+// Spread the empty trucks through the grid so the picture reads as "one in five".
+const isEmpty = Array.from({ length: 100 }, (_, i) => (i * 7 + 3) % 100 < empty);
+---
+<section class="empty band" aria-labelledby="empty-title">
+  <div class="wrap empty__grid">
+    <div class="empty__text">
+      <h2 id="empty-title" class="empty__title">
+        <span class="empty__big num">{SHARE}%</span>
+        of all distance driven by trucks in the EU in 2023 was driven empty
+      </h2>
+      <p class="lead">
+        Every empty kilometre still burns diesel, pays tolls and uses driving hours. Add a return or
+        onward leg to any route and Tovar looks for that load too, so the truck has its next job
+        lined up before it unloads.
+      </p>
+      <p class="empty__src">
+        Source: <a href="https://ec.europa.eu/eurostat/statistics-explained/index.php/Road_freight_transport_by_journey_characteristics" rel="noopener">Eurostat, road freight transport by journey characteristics</a> (2023 data).
+      </p>
+    </div>
+    <figure class="empty__fig">
+      <div class="fleet" role="img" aria-label={`100 trucks, ${empty} of them drawn empty`}>
+        {isEmpty.map((e, i) => (
+          <svg class:list={['t', { 't--empty': e }]} style={e ? `--i:${isEmpty.slice(0, i).filter(Boolean).length}` : undefined} viewBox="0 0 64 28" aria-hidden="true"><use href="#truck" /></svg>
+        ))}
+      </div>
+      <figcaption>Each truck is 1% of the distance driven. Outlined trucks were empty.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .empty { background: var(--paper); }
+  .empty__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+  .empty__title { font-size: clamp(1.7rem, 1.25rem + 1.6vw, 2.6rem); line-height: 1.08; max-width: 18ch; }
+  .empty__big { display: block; font-size: clamp(5rem, 3rem + 9vw, 10.5rem); line-height: 0.86; letter-spacing: -0.035em; color: var(--blue-ink); margin-bottom: 10px; }
+  .empty__text .lead { margin-top: 22px; color: var(--ink-2); max-width: 36em; }
+  .empty__src { margin-top: 18px; font-size: var(--fs-small); color: var(--ink-2); }
+  .empty__fig { margin: 0; }
+  .fleet { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: clamp(8px, 1.6vw, 20px) clamp(6px, 1vw, 12px); }
+  .t { width: 100%; height: auto; fill: var(--blue-ink); stroke: var(--blue-ink); stroke-width: 0; }
+  .t--empty { fill: transparent; stroke: var(--blue-ink); stroke-width: 2.2; }
+  /* Once in view, the empty trucks flash orange one after another: the only motion here. */
+  .fleet.is-live .t--empty { animation: flag 1.1s ease-in-out both; animation-delay: calc(var(--i, 0) * 55ms); }
+  @keyframes flag { 0%, 100% { stroke: var(--blue-ink); transform: none; } 45% { stroke: var(--orange); transform: translateX(3px); } }
+  .empty__fig figcaption { margin-top: 16px; font-size: var(--fs-small); color: var(--ink-2); }
+  @media (max-width: 860px) {
+    .empty__grid { grid-template-columns: minmax(0, 1fr); }
+    .fleet { gap: 8px 6px; }
+  }
+</style>
