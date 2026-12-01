@@ -1,0 +1,56 @@
+# Tovar
+
+> The AI dispatcher for freight exchanges. Tovar finds loads for your trucks on TIMOCOM, asks for missing prices from your own inbox, follows up and ranks every offer by real profit per km.
+
+Tovar is for road freight carriers and freight forwarders in Europe. It connects to the TIMOCOM freight exchange through the customer's own API access and to the company mailbox (Gmail / Google Workspace or Outlook / Microsoft 365). Tovar is independent and not affiliated with TIMOCOM.
+
+## How it works
+1. Tell Tovar where your trucks are: Add each truck’s start point, the direction it should head and when it needs a load. Add a return or onward leg if you want one, and choose how early Tovar reminds you.
+2. It watches the exchange for matches: Tovar reads new TIMOCOM offers for every truck and keeps only the ones that fit its route, its dates and your rules.
+3. It asks, reads and follows up: When an offer has no price, Tovar emails the company behind it from your Gmail or Microsoft 365 address. It reads the reply, pulls out the price and terms, and follows up if details are missing or nobody answers.
+4. It prices the whole trip: Every offer is costed end to end: empty kilometres to pickup, tolls per country, where to refuel, road quality, closures and roadworks. Tovar also checks the company behind the offer.
+5. You choose, Tovar keeps the record: You get a short list ranked by profit per kilometre. Accept the one you want. Tovar saves it with its full conversation and starts on the return or onward leg.
+
+## Features
+- Finds TIMOCOM freight offers that match each truck’s route, dates and rules
+- Requests missing prices by email from your Gmail or Microsoft 365 mailbox
+- Reads replies and extracts price, dates and terms
+- Follows up automatically when details are missing or there is no reply
+- Costs every trip: empty kilometres, tolls per country, fuel, road quality, closures and roadworks
+- Checks the company behind each offer
+- Ranks offers by profit per kilometre
+- Plans return and onward legs to cut empty kilometres
+- Lane statistics for price per kilometre
+
+## FAQ
+### What is Tovar?
+Tovar is an AI dispatcher for road freight. It connects to the TIMOCOM freight exchange and to your company mailbox, finds offers that fit your trucks, asks for missing prices, follows up and ranks every offer by profit per kilometre.
+
+### Do I need my own TIMOCOM account?
+Yes. Tovar works through your company’s own TIMOCOM access and API credentials. API access is arranged with TIMOCOM, which may charge for it separately. We help you set it up during onboarding.
+
+### Which mailboxes can Tovar send from?
+Google (Gmail and Google Workspace) and Microsoft (Outlook and Microsoft 365). Enquiries and follow-ups go out from your connected address, so replies land in your own inbox.
+
+### Does Tovar store offers from the exchange?
+No. Tovar does not build a database of exchange offers. It keeps only the offers you accept, together with the conversation about them.
+
+### What does Tovar check before it recommends an offer?
+Distance and empty kilometres to pickup, tolls per country, fuel along the route, road quality, closures and roadworks, and the company behind the offer. The result is a margin and a price per kilometre you can compare.
+
+### Can Tovar phone shippers?
+Not yet. Tovar works by email today. Voice agents that phone for prices are on the roadmap.
+
+### Which freight exchanges are supported?
+TIMOCOM is supported first. More freight exchanges are planned.
+
+### Is Tovar affiliated with TIMOCOM?
+No. Tovar is an independent product that connects to TIMOCOM through its API. TIMOCOM is a trademark of TIMOCOM GmbH.
+
+### How do I join the pilot?
+Apply with the form on this page. We onboard each pilot company personally: connecting TIMOCOM and your mailbox, adding trucks and lanes, and tuning the rules with your dispatchers.
+
+## Links
+- [Homepage](https://tyordanovv.github.io/)
+- [Apply for the pilot](https://tyordanovv.github.io/#pilot)
+- Contact: pilot@tovar.eu

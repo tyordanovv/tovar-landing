@@ -1,0 +1,1 @@
+import{n as e,r as t,t as n}from"./header.CKoS_7pT.js";t.registerPlugin(e),n(window.matchMedia(`(prefers-reduced-motion: reduce)`).matches);
